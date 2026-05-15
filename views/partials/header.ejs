@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title + ' | DataHub' : 'DataHub' %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="/" class="logo" style="text-decoration:none;">
+    <div class="logo-dot"></div> DataHub
+  </a>
+  <div class="nav-links">
+    <a href="/" class="<%= page === 'dashboard' ? 'active' : '' %>">Dashboard</a>
+    <a href="/records" class="<%= page === 'records' ? 'active' : '' %>">Records</a>
+    <a href="/weather" class="<%= page === 'weather' ? 'active' : '' %>">Weather</a>
+  </div>
+</nav>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Main</div>
+      <a href="/" class="sidebar-item <%= page === 'dashboard' ? 'active' : '' %>">📊 Dashboard</a>
+      <a href="/records" class="sidebar-item <%= page === 'records' ? 'active' : '' %>">🗄 Records</a>
+      <a href="/records/new" class="sidebar-item <%= page === 'new-record' ? 'active' : '' %>">➕ Add Entry</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">External</div>
+      <a href="/weather" class="sidebar-item <%= page === 'weather' ? 'active' : '' %>">🌤 Weather API</a>
+    </div>
+  </aside>
+
+  <main class="content">

@@ -1,0 +1,71 @@
+<%- include('../partials/header', { title: 'Records', page: 'records' }) %>
+
+<div class="page-header">
+  <div class="page-title">Records</div>
+  <div class="page-sub">All entries stored in MongoDB</div>
+</div>
+
+<div class="card">
+  <form class="search-bar" method="GET" action="/records">
+    <input type="text" name="search" placeholder="Search name or email…" value="<%= query.search || '' %>" />
+    <select name="category">
+      <option value="">All categories</option>
+      <option <%= query.category === 'Research' ? 'selected' : '' %>>Research</option>
+      <option <%= query.category === 'Operations' ? 'selected' : '' %>>Operations</option>
+      <option <%= query.category === 'Marketing' ? 'selected' : '' %>>Marketing</option>
+    </select>
+    <select name="status">
+      <option value="">All statuses</option>
+      <option <%= query.status === 'Active' ? 'selected' : '' %>>Active</option>
+      <option <%= query.status === 'Pending' ? 'selected' : '' %>>Pending</option>
+      <option <%= query.status === 'Archived' ? 'selected' : '' %>>Archived</option>
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+    <a href="/records" class="btn btn-ghost btn-sm">Clear</a>
+  </form>
+
+  <% if (records.length === 0) { %>
+    <p class="text-muted">No records match your search.</p>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name / Email</th>
+          <th>Category</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Added</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% records.forEach(record => { %>
+          <tr>
+            <td>
+              <div><strong><%= record.name %></strong></div>
+              <div class="sub"><%= record.email %></div>
+            </td>
+            <td><%= record.category %></td>
+            <td><%= record.location || '—' %></td>
+            <td>
+              <span class="badge <%= record.status === 'Active' ? 'badge-green' : record.status === 'Pending' ? 'badge-amber' : 'badge-gray' %>">
+                <%= record.status %>
+              </span>
+            </td>
+            <td class="text-muted"><%= record.createdAt.toLocaleDateString() %></td>
+            <td class="flex gap-2">
+              <a href="/records/<%= record._id %>/edit" class="btn btn-ghost btn-sm">Edit</a>
+              <form method="POST" action="/records/<%= record._id %>/delete" onsubmit="return confirm('Delete this record?')">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<a href="/records/new" class="btn btn-primary">+ Add new record</a>
+
+<%- include('../partials/footer') %>

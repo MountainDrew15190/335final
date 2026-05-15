@@ -1,0 +1,52 @@
+<%- include('../partials/header', { title: 'Add Record', page: 'new-record' }) %>
+
+<div class="page-header">
+  <div class="page-title">Add new record</div>
+  <div class="page-sub">Saved to MongoDB via POST /records</div>
+</div>
+
+<div class="card" style="max-width: 640px;">
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form method="POST" action="/records">
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="name">Name *</label>
+        <input type="text" id="name" name="name" placeholder="Full name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" placeholder="email@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option>Research</option>
+          <option>Operations</option>
+          <option>Marketing</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" placeholder="City, Country" />
+      </div>
+
+      <div class="form-group wide">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" placeholder="Optional notes…"></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="submit" class="btn btn-primary">Save to MongoDB</button>
+      <a href="/records" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

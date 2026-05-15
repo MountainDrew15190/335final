@@ -1,0 +1,42 @@
+<%- include('../partials/header', { title: 'Weather', page: 'weather' }) %>
+
+<div class="page-header">
+  <div class="page-title">🌤 Weather API</div>
+  <div class="page-sub">Live data from <strong>OpenWeatherMap</strong> — fetched server-side via Express route</div>
+</div>
+
+<div class="card" style="max-width:480px; margin-bottom:1.25rem;">
+  <div class="card-title">Search cities</div>
+  <form method="GET" action="/weather" class="flex gap-2 align-center">
+    <input type="text" name="cities" placeholder="New York,US"
+      value="<%= cities %>" style="flex:1;" />
+    <button type="submit" class="btn btn-primary btn-sm">Fetch</button>
+  </form>
+  <p class="text-muted mt-1">bar-separated city names, e.g. <em>Paris,FR|Berlin,DE</em></p>
+</div>
+
+<% if (error) { %>
+  <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<% if (weatherData.length > 0) { %>
+  <div class="card">
+    <div class="card-title">Results</div>
+    <div class="weather-grid">
+      <% weatherData.forEach(w => { %>
+        <div class="weather-card">
+          <img class="weather-icon" src="https://openweathermap.org/img/wn/<%= w.icon %>@2x.png" alt="<%= w.description %>" />
+          <div class="weather-city"><%= w.city %>, <%= w.country %></div>
+          <div class="weather-temp"><%= w.temp %>°F</div>
+          <div class="weather-desc"><%= w.description %></div>
+          <div class="weather-meta">
+            Feels like <%= w.feels_like %>°F &middot;
+            Humidity <%= w.humidity %>% &middot;
+            Wind <%= w.wind %> mph
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

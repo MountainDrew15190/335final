@@ -1,0 +1,73 @@
+<%- include('partials/header', { title: 'Dashboard', page: 'dashboard' }) %>
+
+<div class="page-header">
+  <div class="page-title">Dashboard</div>
+  <div class="page-sub">MongoDB-backed records with live weather data from OpenWeatherMap API</div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total Records</div>
+    <div class="stat-value"><%= totalRecords %></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Database</div>
+    <div class="stat-value" style="font-size:16px;">MongoDB</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Framework</div>
+    <div class="stat-value" style="font-size:16px;">Express</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">API</div>
+    <div class="stat-value" style="font-size:16px;">Weather</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🕓 Recent records</div>
+  <% if (recentRecords.length === 0) { %>
+    <p class="text-muted">No records yet. <a href="/records/new">Add the first one →</a></p>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name / Email</th>
+          <th>Category</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% recentRecords.forEach(record => { %>
+          <tr>
+            <td>
+              <div><%= record.name %></div>
+              <div class="sub"><%= record.email %></div>
+            </td>
+            <td><%= record.category %></td>
+            <td><%= record.location || '—' %></td>
+            <td>
+              <span class="badge <%= record.status === 'Active' ? 'badge-green' : record.status === 'Pending' ? 'badge-amber' : 'badge-gray' %>">
+                <%= record.status %>
+              </span>
+            </td>
+            <td><a href="/records/<%= record._id %>">View →</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+  <div class="mt-2">
+    <a href="/records" class="btn btn-ghost btn-sm">View all records →</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">🌤 Live weather snapshot</div>
+  <p class="text-muted" style="margin-bottom:12px;">Fetched live from OpenWeatherMap API.</p>
+  <a href="/weather" class="btn btn-primary btn-sm">Open weather dashboard →</a>
+</div>
+
+<%- include('partials/footer') %>
